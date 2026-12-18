@@ -1,0 +1,357 @@
+/* =====================================================
+   1. PALETTE & TOKENS
+   ===================================================== */
+:root {
+  --midnight: #0B1D3A;
+  --frost: #EAF4FF;
+  --gold: #E0A526;
+  --berry: #9B1B4B;
+
+  /* Variations of the palette for depth */
+  --midnight-soft: #2A3D5C;
+  --frost-fold: #C8DAF0;
+  --frost-shade: #D9E7F7;
+  --berry-dark: #7A1239;
+  --muted: #7F96B0;          /* inactive bulbs + muted button */
+  --muted-text: #EEF4FB;
+
+  --serif: Georgia, "Times New Roman", Times, serif;
+  --sans: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  --heavy: "Arial Black", "Segoe UI Black", "Helvetica Neue", Arial, sans-serif;
+
+  --radius: 8px;
+  --field-h: 56px;
+}
+
+/* =====================================================
+   2. RESET
+   ===================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  min-height: 100vh;
+  background: var(--frost);
+  color: var(--midnight);
+  font-family: var(--serif);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =====================================================
+   3. PAGE LAYOUT (desktop: two columns)
+   ===================================================== */
+.page {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.scene {
+  position: relative;
+  flex: 0 0 56%;
+  background: var(--midnight);
+  overflow: hidden;
+}
+
+.panel {
+  flex: 1 1 44%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 48px clamp(24px, 5vw, 80px);
+  background: var(--frost);
+}
+
+.login {
+  width: 100%;
+  max-width: 460px;
+}
+
+/* =====================================================
+   4. ILLUSTRATION
+   ===================================================== */
+.scene-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+}
+
+/* Christmas lights: OFF by default */
+.bulb {
+  fill: var(--muted);
+  transition: fill 300ms ease;
+}
+.halo {
+  fill: var(--gold);
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+/* Upper string ← phone is exactly 10 digits */
+.page:has(#phone:valid) .lights--upper .bulb { fill: var(--gold); }
+.page:has(#phone:valid) .lights--upper .halo { opacity: .55; }
+
+/* Lower string ← password has 8+ characters */
+.page:has(#password:valid) .lights--lower .bulb { fill: var(--gold); }
+.page:has(#password:valid) .lights--lower .halo { opacity: .55; }
+
+/* =====================================================
+   5. SNOWFALL
+   ===================================================== */
+.snow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;            /* behind the tree, visible in the sky */
+  pointer-events: none;
+}
+
+/* Each flake is a full-height track; translateY(100%) = panel height */
+.flake {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: var(--s);
+  height: 100%;
+  opacity: var(--o);
+  animation: snowfall var(--d) linear var(--l) infinite;
+  will-change: transform;
+}
+.flake::before {
+  content: "";
+  display: block;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: var(--frost);
+}
+
+@keyframes snowfall {
+  0%   { transform: translate(0, -4%); }
+  50%  { transform: translate(var(--dx), 48%); }
+  100% { transform: translate(0, 100%); }
+}
+
+/* Pause while either input has focus; resumes from same frame */
+.page:has(.login input:focus) .flake {
+  animation-play-state: paused;
+}
+
+/* =====================================================
+   6. BRAND & HEADINGS
+   ===================================================== */
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  margin: 0 0 36px;
+  font-family: var(--heavy);
+  font-weight: 900;
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--midnight);
+}
+.brand__bro {
+  background: var(--midnight);
+  color: var(--frost);
+  padding: 6px 6px 5px;
+  margin-right: 4px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 52px;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.subtitle {
+  margin: 10px 0 36px;
+  font-size: 21px;
+  line-height: 1.4;
+}
+
+/* =====================================================
+   7. FORM FIELDS
+   ===================================================== */
+.field { margin-bottom: 22px; }
+.field--password { margin-bottom: 10px; }
+
+.label {
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: var(--field-h);
+  border: 1.5px solid var(--midnight);
+  border-radius: var(--radius);
+  background: var(--frost);
+  transition: box-shadow 150ms ease;
+}
+
+.control:focus-within {
+  box-shadow: 0 0 0 2px var(--frost), 0 0 0 5px var(--gold);
+}
+
+.control input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 18px;
+  border: 0;
+  background: transparent;
+  color: var(--midnight);
+  font-family: var(--sans);
+  font-size: 17px;
+  letter-spacing: .02em;
+  border-radius: var(--radius);
+}
+.control input:focus { outline: none; }  /* ring drawn on .control */
+.control input::placeholder { color: #6A7C94; opacity: 1; }
+
+/* +91 prefix with divider — outside the editable value */
+.prefix {
+  display: flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 16px 0 18px;
+  border-right: 1.5px solid var(--midnight);
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 17px;
+  user-select: none;
+}
+.control--phone input { padding-left: 16px; }
+
+/* Error line: space always reserved, so nothing shifts */
+.error {
+  min-height: 22px;
+  margin: 8px 0 0;
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--berry);
+  visibility: hidden;
+}
+.page:has(#phone:invalid:not(:placeholder-shown)) .error {
+  visibility: visible;
+}
+.page:has(#phone:invalid:not(:placeholder-shown)) .control--phone {
+  border-color: var(--berry);
+}
+
+.forgot {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 0 34px;
+}
+.forgot a {
+  color: var(--berry);
+  font-family: var(--serif);
+  font-size: 17px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  border-radius: 3px;
+}
+.forgot a:hover { color: var(--berry-dark); }
+
+/* =====================================================
+   8. BUTTON (muted until the form is valid)
+   ===================================================== */
+.submit {
+  display: block;
+  width: 100%;
+  height: 58px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--muted);
+  color: var(--muted-text);
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 21px;
+  cursor: not-allowed;
+  transition: background-color 300ms ease, transform 150ms ease;
+}
+.login:valid .submit {
+  background: var(--berry);
+  color: var(--frost);
+  cursor: pointer;
+}
+.login:valid .submit:hover { background: var(--berry-dark); }
+.login:valid .submit:active { transform: translateY(1px); }
+
+/* Keyboard focus */
+.submit:focus-visible,
+.forgot a:focus-visible {
+  outline: 3px solid var(--midnight);
+  outline-offset: 3px;
+}
+
+/* =====================================================
+   9. RESPONSIVE
+   ===================================================== */
+@media (max-width: 1024px) {
+  .title { font-size: 44px; }
+  .brand { font-size: 34px; }
+}
+
+@media (max-width: 768px) {
+  .page { flex-direction: column; }
+
+  .scene {
+    flex: 0 0 auto;
+    height: clamp(245px, 70vw, 285px);
+  }
+
+  .panel {
+    flex: 1 0 auto;
+    align-items: flex-start;
+    padding: 28px 24px 40px;
+  }
+
+  .brand { font-size: 28px; margin-bottom: 20px; }
+  .brand__bro { padding: 4px 4px 3px; margin-right: 3px; }
+  .title { font-size: 34px; }
+  .subtitle { font-size: 17px; margin: 6px 0 24px; }
+  .label { font-size: 16px; margin-bottom: 8px; }
+  .field { margin-bottom: 16px; }
+  .field--password { margin-bottom: 8px; }
+
+  :root { --field-h: 48px; }
+  .control input, .prefix { font-size: 16px; }
+  .prefix { padding: 0 12px 0 14px; height: 22px; }
+  .control input { padding: 0 14px; }
+  .control--phone input { padding-left: 12px; }
+
+  .error { font-size: 14px; min-height: 20px; margin-top: 6px; }
+  .forgot { margin-bottom: 24px; }
+  .forgot a { font-size: 15px; }
+  .submit { height: 50px; font-size: 19px; }
+}
+
+@media (max-width: 340px) {
+  .title { font-size: 30px; }
+  .brand { font-size: 25px; }
+}
+
+/* =====================================================
+   10. REDUCED MOTION
+   ===================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .flake { animation: none; transform: translateY(calc(var(--x) * 0.8)); }
+  .bulb, .halo, .submit, .control { transition: none; }
+}

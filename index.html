@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Portal – Brototype</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+
+    <!-- ================= ILLUSTRATION ================= -->
+    <section class="scene" aria-hidden="true">
+      <div class="snow">
+        <span class="flake" style="--x:4%;--s:3px;--d:9s;--l:-1s;--o:.8;--dx:14px"></span>
+        <span class="flake" style="--x:9%;--s:2px;--d:12s;--l:-6s;--o:.6;--dx:-10px"></span>
+        <span class="flake" style="--x:14%;--s:4px;--d:8s;--l:-3s;--o:.9;--dx:18px"></span>
+        <span class="flake" style="--x:19%;--s:2px;--d:13s;--l:-9s;--o:.5;--dx:-12px"></span>
+        <span class="flake" style="--x:24%;--s:5px;--d:10s;--l:-4s;--o:.7;--dx:16px"></span>
+        <span class="flake" style="--x:29%;--s:3px;--d:7s;--l:-2s;--o:.8;--dx:-14px"></span>
+        <span class="flake" style="--x:34%;--s:2px;--d:11s;--l:-7s;--o:.6;--dx:10px"></span>
+        <span class="flake" style="--x:39%;--s:6px;--d:14s;--l:-10s;--o:.5;--dx:-20px"></span>
+        <span class="flake" style="--x:44%;--s:3px;--d:9s;--l:-5s;--o:.9;--dx:12px"></span>
+        <span class="flake" style="--x:49%;--s:2px;--d:12s;--l:-1s;--o:.6;--dx:-8px"></span>
+        <span class="flake" style="--x:54%;--s:4px;--d:8s;--l:-6s;--o:.8;--dx:15px"></span>
+        <span class="flake" style="--x:59%;--s:3px;--d:13s;--l:-11s;--o:.5;--dx:-16px"></span>
+        <span class="flake" style="--x:64%;--s:5px;--d:10s;--l:-3s;--o:.7;--dx:20px"></span>
+        <span class="flake" style="--x:69%;--s:2px;--d:6s;--l:-2s;--o:.9;--dx:-10px"></span>
+        <span class="flake" style="--x:74%;--s:3px;--d:11s;--l:-8s;--o:.6;--dx:14px"></span>
+        <span class="flake" style="--x:79%;--s:4px;--d:9s;--l:-4s;--o:.8;--dx:-18px"></span>
+        <span class="flake" style="--x:84%;--s:2px;--d:14s;--l:-12s;--o:.5;--dx:9px"></span>
+        <span class="flake" style="--x:89%;--s:3px;--d:7s;--l:-5s;--o:.9;--dx:-12px"></span>
+        <span class="flake" style="--x:94%;--s:5px;--d:12s;--l:-9s;--o:.6;--dx:16px"></span>
+        <span class="flake" style="--x:7%;--s:2px;--d:10s;--l:-7s;--o:.7;--dx:-8px"></span>
+        <span class="flake" style="--x:17%;--s:3px;--d:13s;--l:-2s;--o:.5;--dx:12px"></span>
+        <span class="flake" style="--x:27%;--s:4px;--d:9s;--l:-8s;--o:.8;--dx:-16px"></span>
+        <span class="flake" style="--x:37%;--s:2px;--d:6s;--l:-4s;--o:.9;--dx:10px"></span>
+        <span class="flake" style="--x:47%;--s:5px;--d:11s;--l:-10s;--o:.6;--dx:-14px"></span>
+        <span class="flake" style="--x:57%;--s:3px;--d:8s;--l:-1s;--o:.7;--dx:18px"></span>
+        <span class="flake" style="--x:67%;--s:2px;--d:14s;--l:-6s;--o:.5;--dx:-9px"></span>
+        <span class="flake" style="--x:77%;--s:4px;--d:10s;--l:-3s;--o:.8;--dx:13px"></span>
+        <span class="flake" style="--x:87%;--s:3px;--d:12s;--l:-11s;--o:.6;--dx:-15px"></span>
+        <span class="flake" style="--x:97%;--s:2px;--d:9s;--l:-6s;--o:.7;--dx:10px"></span>
+        <span class="flake" style="--x:2%;--s:4px;--d:11s;--l:-8s;--o:.6;--dx:-12px"></span>
+      </div>
+
+      <!-- viewBox 750×850. "meet" keeps proportions; extra width on
+           wide/short panels shows the snowbanks and sky drawn past the edges. -->
+      <svg class="scene-art" viewBox="0 0 750 850" preserveAspectRatio="xMidYMax meet"
+           focusable="false">
+        <defs>
+          <path id="sparkle" d="M0 -10 Q1.6 -1.6 10 0 Q1.6 1.6 0 10 Q-1.6 1.6 -10 0 Q-1.6 -1.6 0 -10Z"/>
+          <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+            <feGaussianBlur stdDeviation="6"/>
+          </filter>
+        </defs>
+
+        <!-- Sky dots (static) -->
+        <g fill="#EAF4FF" opacity=".75">
+          <circle cx="150" cy="110" r="2.5"/>
+          <circle cx="565" cy="95" r="2"/>
+          <circle cx="618" cy="330" r="2.5"/>
+          <circle cx="120" cy="560" r="2"/>
+          <circle cx="655" cy="600" r="2"/>
+          <circle cx="250" cy="215" r="1.8"/>
+          <circle cx="-150" cy="300" r="2.5"/>
+          <circle cx="-70" cy="520" r="2"/>
+          <circle cx="840" cy="250" r="2.5"/>
+          <circle cx="905" cy="480" r="2"/>
+        </g>
+
+        <!-- Golden arch -->
+        <path d="M50 830 V375 A325 325 0 0 1 700 375 V830"
+              fill="none" stroke="#E0A526" stroke-width="4"/>
+
+        <!-- Decorative four-point stars -->
+        <g fill="#E0A526">
+          <use href="#sparkle" transform="translate(690 120) scale(1.7)"/>
+          <use href="#sparkle" transform="translate(82 260) scale(1.2)"/>
+          <use href="#sparkle" transform="translate(140 470) scale(1)"/>
+          <use href="#sparkle" transform="translate(625 500) scale(1.1)"/>
+          <use href="#sparkle" transform="translate(585 240) scale(.7)"/>
+          <use href="#sparkle" transform="translate(-110 180) scale(1)"/>
+          <use href="#sparkle" transform="translate(880 360) scale(1.1)"/>
+        </g>
+
+        <!-- Tree: drawn back (bottom tier) to front (top tier) -->
+        <g class="tree">
+          <!-- Bottom tier -->
+          <polygon points="375,400 74,765 676,765" fill="#EAF4FF"/>
+          <polygon points="375,400 74,765 195,765" fill="#DCE8F7"/>
+          <polygon points="375,400 676,765 480,765" fill="#C8DAF0"/>
+
+          <!-- Middle tier -->
+          <polygon points="375,280 180,540 570,540" fill="#EAF4FF"/>
+          <polygon points="375,280 180,540 262,540" fill="#DCE8F7"/>
+          <polygon points="375,280 570,540 455,540" fill="#C8DAF0"/>
+
+          <!-- Top tier -->
+          <polygon points="375,185 265,390 485,390" fill="#EAF4FF"/>
+          <polygon points="375,185 485,390 422,390" fill="#C8DAF0"/>
+        </g>
+
+        <!-- Five-point star -->
+        <polygon fill="#E0A526"
+          points="375,92 386.8,123.8 420.7,125.2 394,146.2 403.2,178.8 375,160 346.8,178.8 356,146.2 329.4,125.2 363.2,123.8"/>
+
+        <!-- Upper light string (phone) -->
+        <g class="lights lights--upper">
+          <path d="M283 350 Q375 400 467 345" fill="none" stroke="#0B1D3A" stroke-width="3" stroke-linecap="round"/>
+          <g>
+            <ellipse class="halo" cx="301.4" cy="374" rx="14" ry="17" filter="url(#glow)"/>
+            <ellipse class="halo" cx="338.2" cy="386" rx="14" ry="17" filter="url(#glow)"/>
+            <ellipse class="halo" cx="375"   cy="389" rx="14" ry="17" filter="url(#glow)"/>
+            <ellipse class="halo" cx="411.8" cy="384" rx="14" ry="17" filter="url(#glow)"/>
+            <ellipse class="halo" cx="448.6" cy="370" rx="14" ry="17" filter="url(#glow)"/>
+          </g>
+          <g fill="#0B1D3A">
+            <rect x="297.4" y="358" width="8" height="7" rx="1.5"/>
+            <rect x="334.2" y="370" width="8" height="7" rx="1.5"/>
+            <rect x="371"   y="373" width="8" height="7" rx="1.5"/>
+            <rect x="407.8" y="368" width="8" height="7" rx="1.5"/>
+            <rect x="444.6" y="354" width="8" height="7" rx="1.5"/>
+          </g>
+          <ellipse class="bulb" cx="301.4" cy="374" rx="6.5" ry="10"/>
+          <ellipse class="bulb" cx="338.2" cy="386" rx="6.5" ry="10"/>
+          <ellipse class="bulb" cx="375"   cy="389" rx="6.5" ry="10"/>
+          <ellipse class="bulb" cx="411.8" cy="384" rx="6.5" ry="10"/>
+          <ellipse class="bulb" cx="448.6" cy="370" rx="6.5" ry="10"/>
+        </g>
+
+        <!-- Lower light string (password) -->
+        <g class="lights lights--lower">
+          <path d="M218 576 Q375 640 534 570" fill="none" stroke="#0B1D3A" stroke-width="3" stroke-linecap="round"/>
+          <g>
+            <ellipse class="halo" cx="249.4" cy="603" rx="15" ry="18" filter="url(#glow)"/>
+            <ellipse class="halo" cx="312.4" cy="618" rx="15" ry="18" filter="url(#glow)"/>
+            <ellipse class="halo" cx="375.5" cy="622" rx="15" ry="18" filter="url(#glow)"/>
+            <ellipse class="halo" cx="438.8" cy="615" rx="15" ry="18" filter="url(#glow)"/>
+            <ellipse class="halo" cx="502.2" cy="598" rx="15" ry="18" filter="url(#glow)"/>
+          </g>
+          <g fill="#0B1D3A">
+            <rect x="245.4" y="586.5" width="8" height="7" rx="1.5"/>
+            <rect x="308.4" y="601.3" width="8" height="7" rx="1.5"/>
+            <rect x="371.5" y="605.5" width="8" height="7" rx="1.5"/>
+            <rect x="434.8" y="598.9" width="8" height="7" rx="1.5"/>
+            <rect x="498.2" y="581.7" width="8" height="7" rx="1.5"/>
+          </g>
+          <ellipse class="bulb" cx="249.4" cy="603" rx="7" ry="10.5"/>
+          <ellipse class="bulb" cx="312.4" cy="618" rx="7" ry="10.5"/>
+          <ellipse class="bulb" cx="375.5" cy="622" rx="7" ry="10.5"/>
+          <ellipse class="bulb" cx="438.8" cy="615" rx="7" ry="10.5"/>
+          <ellipse class="bulb" cx="502.2" cy="598" rx="7" ry="10.5"/>
+        </g>
+
+        <!-- Back snowbank (behind the gifts) -->
+        <path d="M-700 790 Q0 700 380 735 T1450 720 V1300 H-700 Z" fill="#C8DAF0"/>
+
+        <!-- Large gift -->
+        <g class="gift gift--large">
+          <rect x="180" y="668" width="150" height="130" fill="#9B1B4B"/>
+          <rect x="300" y="668" width="30" height="130" fill="#7A1239" opacity=".55"/>
+          <rect x="170" y="640" width="170" height="32" fill="#7A1239"/>
+          <rect x="247" y="640" width="16" height="32" fill="#E0A526"/>
+          <g fill="none" stroke="#E0A526" stroke-width="7" stroke-linejoin="round">
+            <path d="M255 640 C238 610 208 616 221 635 C228 645 244 643 255 640Z"/>
+            <path d="M255 640 C272 610 302 616 289 635 C282 645 266 643 255 640Z"/>
+          </g>
+          <circle cx="255" cy="640" r="6" fill="#E0A526"/>
+          <!-- </> -->
+          <g fill="none" stroke="#E0A526" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="224,694 203,718 224,742"/>
+            <line x1="266" y1="688" x2="244" y2="748"/>
+            <polyline points="286,694 307,718 286,742"/>
+          </g>
+        </g>
+
+        <!-- Small gift -->
+        <g class="gift gift--small">
+          <rect x="360" y="706" width="80" height="92" fill="#9B1B4B"/>
+          <rect x="354" y="690" width="92" height="20" fill="#7A1239"/>
+          <rect x="394" y="690" width="12" height="108" fill="#E0A526"/>
+          <rect x="360" y="732" width="80" height="11" fill="#E0A526"/>
+          <g fill="none" stroke="#E0A526" stroke-width="5" stroke-linejoin="round">
+            <path d="M400 690 C390 671 372 675 380 687 C384 692 393 691 400 690Z"/>
+            <path d="M400 690 C410 671 428 675 420 687 C416 692 407 691 400 690Z"/>
+          </g>
+          <circle cx="400" cy="690" r="4" fill="#E0A526"/>
+        </g>
+
+        <!-- Front snowbank (covers gift bases) -->
+        <path d="M-700 795 Q150 745 450 780 T1450 768 V1300 H-700 Z" fill="#EAF4FF"/>
+      </svg>
+    </section>
+
+    <!-- ================= LOGIN PANEL ================= -->
+    <section class="panel">
+      <!-- method="dialog" outside a <dialog>: native validation still runs,
+           but nothing is sent anywhere and no values reach the URL. -->
+      <form class="login" method="dialog" aria-labelledby="title">
+        <div class="brand" role="img" aria-label="Brototype">
+          <span class="brand__bro">Bro</span><span>totype</span>
+        </div>
+
+        <h1 class="title" id="title">Student Portal</h1>
+        <p class="subtitle">Sign in to continue learning.</p>
+
+        <div class="field">
+          <label class="label" for="phone">Phone number</label>
+          <div class="control control--phone">
+            <span class="prefix" aria-hidden="true">+91</span>
+            <input id="phone" type="tel" inputmode="numeric" autocomplete="tel-national"
+                   placeholder="10 digits" required pattern="[0-9]{10}" maxlength="10"
+                   aria-describedby="phone-error" title="Exactly 10 digits">
+          </div>
+          <p class="error" id="phone-error" aria-live="polite">Santa can’t find that number</p>
+        </div>
+
+        <div class="field field--password">
+          <label class="label" for="password">Password</label>
+          <div class="control">
+            <input id="password" type="password" autocomplete="current-password"
+                   placeholder="At least 8 characters" required minlength="8">
+          </div>
+        </div>
+
+        <p class="forgot"><a href="#forgot-password">Forgot password</a></p>
+
+        <button class="submit" type="submit">Log in</button>
+      </form>
+    </section>
+
+  </main>
+</body>
+</html>
